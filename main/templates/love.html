@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Love Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:
+        linear-gradient(rgba(15,10,30,0.7), rgba(15,10,30,0.85)),
+        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    border:5px solid transparent;
+    border-image:linear-gradient(45deg,#ff00cc,#3333ff,#00ffee,#ffcc00,#ff4d6d) 1;
+    pointer-events:none;
+    animation:borderFlow 6s linear infinite;
+    box-shadow:
+        0 0 20px #ff00cc,
+        0 0 40px #00ffee,
+        0 0 60px #ff4d6d;
+    z-index:9999;
+}
+
+@keyframes borderFlow{
+    0%{filter:hue-rotate(0deg);}
+    100%{filter:hue-rotate(360deg);}
+}
+
+/* ===== FIXED HOME BACK BUTTON ===== */
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    padding:12px 26px;
+    border:none;
+    border-radius:35px;
+    background:linear-gradient(45deg,#ff4d6d,#ff1493,#ff69b4);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:
+        0 0 15px rgba(255,20,147,0.6),
+        0 0 25px rgba(255,105,180,0.4);
+    transition:0.3s;
+    z-index:100000;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.back-btn:hover{
+    transform:scale(1.08);
+    box-shadow:
+        0 0 25px rgba(255,20,147,0.9),
+        0 0 40px rgba(255,105,180,0.6);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    height:100vh;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== UNLOCK CARD ===== */
+.unlock-card{
+    background:rgba(255,255,255,0.08);
+    padding:50px;
+    border-radius:30px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 40px rgba(255,105,180,0.35);
+    border:2px solid rgba(255,255,255,0.15);
+}
+
+h2{
+    font-size:42px;
+    margin-bottom:20px;
+    color:#ffd6ec;
+    text-shadow:0 0 15px #ff69b4;
+}
+
+input{
+    display:block;
+    width:320px;
+    padding:14px;
+    margin:14px auto;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    padding:14px 34px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    background:linear-gradient(45deg,#ff4d6d,#ff1493,#ff69b4);
+    color:white;
+    box-shadow:0 0 20px rgba(255,20,147,0.5);
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px rgba(255,20,147,0.9);
+}
+
+.shake{animation:shake 0.4s;}
+
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    50%{transform:translateX(6px)}
+    75%{transform:translateX(-6px)}
+    100%{transform:translateX(0)}
+}
+
+.hidden{display:none;}
+
+#unlockScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+/* ===== CINEMATIC REVEAL ===== */
+#unlockReveal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:5000;
+}
+
+#unlockReveal img{
+    width:340px;
+    height:460px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid rgba(255,255,255,0.7);
+    box-shadow:
+        0 0 35px rgba(255,105,180,0.8),
+        0 0 60px rgba(255,20,147,0.5);
+    animation:heroFloat 3s ease-in-out infinite;
+}
+
+@keyframes heroFloat{
+    0%,100%{transform:translateY(0px) scale(1);}
+    50%{transform:translateY(-12px) scale(1.03);}
+}
+
+.reveal-text{
+    margin-top:25px;
+    max-width:850px;
+    font-size:24px;
+    line-height:1.8;
+    color:#ffe4f2;
+    text-shadow:0 0 12px #ff69b4;
+    padding:0 20px;
+}
+
+/* ===== MAIN CONTENT ===== */
+#mainContent{
+    display:none;
+    text-align:center;
+    padding:30px;
+    height:100vh;
+    overflow-y:auto;
+}
+
+#greeting{
+    font-family:'Great Vibes', cursive;
+    font-size:78px;
+    color:#ffd6ec;
+    text-shadow:0 0 20px #ff1493;
+    margin-bottom:15px;
+}
+
+#typingText{
+    font-size:24px;
+    max-width:950px;
+    margin:20px auto;
+    line-height:1.9;
+}
+
+.counter{
+    font-size:28px;
+    margin:25px;
+    color:#fff0f8;
+}
+
+.secret{
+    margin:10px;
+}
+
+.section-box{
+    display:none;
+    margin:25px auto;
+    padding:25px;
+    width:70%;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    font-size:22px;
+    backdrop-filter:blur(8px);
+}
+
+#surpriseMsg{
+    display:none;
+    font-size:28px;
+    color:#ffd6ec;
+    margin-top:20px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HOME PAGE BACK BUTTON ===== -->
+<a href="/" class="back-btn">⬅ Home</a>
+
+<!-- Unlock Screen -->
+<div id="unlockScreen" class="container">
+    <div class="unlock-card">
+        <h2>💖 Enter Our Forever Key 💖</h2>
+        <input type="date" id="dateInput">
+        <input type="text" id="answerInput" placeholder="Your favorite memory?">
+        <button onclick="checkUnlock()">Unlock My Heart 🔐</button>
+        <p id="errorMsg" style="color:#ff8080;margin-top:15px;"></p>
+    </div>
+</div>
+{% load static %}
+
+<div id="unlockReveal">
+    <img src="{% static 'images/image2.jpeg' %}" alt="Memory Image"
+         style="width: 400px; height: 500px;">
+    <div class="reveal-text" id="revealMessage"></div>
+</div>
+
+<!-- Main Content -->
+<div id="mainContent">
+    <h1 id="greeting"></h1>
+    <p id="typingText"></p>
+    <div class="counter" id="counter"></div>
+
+    <div>
+        <button class="secret" onclick="showSection('msg')">💌 Love Letter</button>
+        <button class="secret" onclick="showSection('memory')">📸 Birthday Memory</button>
+        <button class="secret" onclick="showSection('secret')">🎁 Hidden Heart</button>
+    </div>
+
+    <div id="msg" class="section-box">
+        From the moment you came into my life, you became more than my best friend — you became my safe place, my biggest comfort, and one of the most beautiful blessings I have ever known. Your kindness, your endless support, your sweet care, and the way you always stand by me make my life brighter every single day. You treat me with a warmth that words can barely describe, and every small thing you do carries so much love and meaning. Thank you for being the incredible person who fills my life with happiness, laughter, and unforgettable memories. No matter where life takes us, you will always remain one of the most precious chapters of my heart. 💖✨
+    </div>
+
+    <div id="memory" class="section-box">
+        12-05-2026 will forever remain one of the most special and unforgettable days of my life — because it was the day my favorite person was celebrated. Your birthday is not just a beautiful date; it is a memory filled with joy, smiles, laughter, and emotions that I will treasure forever. Seeing your happiness, your smile, and the light you bring into every moment made that day feel magical. Among all the memories we share, your birthday will always shine the brightest in my heart, because it reminds me how lucky I am to know someone as truly wonderful as you. 🎂🌸💞
+    </div>
+
+    <div id="secret" class="section-box">
+        Hidden deep within my heart is endless gratitude for you. Thank you for being not only an amazing best friend but also someone who cares for me in ways that make life feel softer, safer, and more beautiful. Your presence has turned ordinary days into meaningful memories, and your support has given me strength during moments when I needed it most. You are rare, genuine, and unforgettable — a soul whose value can never be replaced. No matter how much time passes, your kindness and the love you share will always stay with me, glowing quietly in my heart forever. ❤️✨
+    </div>
+
+    <div id="surpriseMsg">💕 You unlocked a love story written forever 💕</div>
+
+    <br>
+    <button onclick="lockAgain()">🔁 Lock Again</button>
+</div>
+
+<script>
+
+let correctDate = "2026-05-12";
+let correctAnswer = "my birthday";
+
+function checkUnlock(){
+    let date = document.getElementById("dateInput").value;
+    let answer = document.getElementById("answerInput").value.toLowerCase().trim();
+    let error = document.getElementById("errorMsg");
+    let screen = document.getElementById("unlockScreen");
+
+    if(date === correctDate && answer === correctAnswer){
+        error.innerHTML = "";
+        screen.style.display = "none";
+
+        let reveal = document.getElementById("unlockReveal");
+        reveal.style.display = "flex";
+
+        let revealText = "On this beautiful day, my world became brighter because it celebrates you. Your birthday is not just a date — it is my favorite chapter, my sweetest memory, and the reason my heart smiles forever. 💖\n\nThe moment I saw you in this black saree… I was honestly speechless 🖤\nYou didn’t just wear it… you owned the entire vibe effortlessly ✨\nThere’s something so elegant and powerful about you in this look 😌\nIt’s not just beauty… it’s confidence shining through every detail 💫\nThis picture feels like a perfect mix of grace and attitude 🔥\nI don’t say this often, but today… you truly look stunning 😍\nAnd the best part? Your smile makes it even more special 😊\nMoments like this remind me how amazing you really are 💖\nNot just my bestie… but someone who always stands out 🌟\nHappy Birthday to the most beautiful soul in a black saree 🥳🖤";
+        typeReveal(revealText);
+        setTimeout(()=>{
+            reveal.style.display = "none";
+            startMain();
+        },7000);
+
+    }else{
+        error.innerHTML = "Hmm… try our true memory 💭";
+        screen.classList.add("shake");
+        setTimeout(()=>screen.classList.remove("shake"),400);
+    }
+}
+
+function typeReveal(text){
+    let box = document.getElementById("revealMessage");
+    box.innerHTML = "";
+    let i = 0;
+
+    function type(){
+        if(i < text.length){
+            box.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type,35);
+        }
+    }
+
+    type();
+}
+
+function startMain(){
+    document.getElementById("mainContent").style.display = "block";
+
+    document.getElementById("greeting").innerHTML =
+        "Welcome My Forever Love 💖";
+
+    let text =
+        "Some birthdays are remembered for cakes and candles... but yours became my eternal favorite memory, because it celebrates the person who means everything to me.";
+
+    let box = document.getElementById("typingText");
+    let i = 0;
+
+    function type(){
+        if(i < text.length){
+            box.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type,40);
+        }
+    }
+
+    type();
+
+    let startDate = new Date("2026-05-12");
+
+    setInterval(()=>{
+        let now = new Date();
+        let diff = now - startDate;
+
+        let days = Math.floor(diff/(1000*60*60*24));
+        let hours = Math.floor((diff/(1000*60*60))%24);
+        let minutes = Math.floor((diff/(1000*60))%60);
+
+        document.getElementById("counter").innerHTML =
+            "💖 Since your special birthday: " +
+            days + " days, " +
+            hours + " hours, " +
+            minutes + " minutes 💖";
+    },1000);
+}
+
+function showSection(id){
+    let all = ["msg","memory","secret"];
+
+    all.forEach(sec=>{
+        document.getElementById(sec).style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+
+    if(id === "secret"){
+        document.getElementById("surpriseMsg").style.display = "block";
+    }else{
+        document.getElementById("surpriseMsg").style.display = "none";
+    }
+}
+
+function lockAgain(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

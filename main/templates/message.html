@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Ayechuuuu 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#0a0a0a;
+    color:white;
+    overflow:hidden;
+}
+
+/* LIGHT PARTICLES */
+.light{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:#00ffff;
+    border-radius:50%;
+    animation:move 10s linear infinite;
+}
+@keyframes move{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* CONTENT */
+.container{
+    padding:40px;
+    text-align:center;
+}
+
+h1{
+    color:#ff4da6;
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+/* STORY BOX */
+.story{
+    max-width:900px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+    border:1px solid #444;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.05);
+    box-shadow:0 0 20px #ff4da6;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:#ff4da6;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff1a75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>My Story With You 💖</h1>
+
+<div class="story" id="story"></div>
+
+<button onclick="showMore()">More Love 💌</button>
+<p id="extra"></p>
+
+<br><br>
+<a href="/" style="color:white;">Back</a>
+
+</div>
+
+<script>
+// TYPING STORY
+var text = "Ayechuuuu... 💖 My story with you is the most beautiful part of my life. \
+I still remember those days in my B.Tech third year when I first noticed you. \
+At that time, I never imagined that you would become this special to me. \
+Slowly, everything changed... you started giving me importance, understanding me, \
+and treating me in a way no one ever did before. ❤️ \
+\n\nYou always cared about me in the smallest ways, and those small things meant everything to me. \
+You made me feel valued, supported, and truly happy. \
+Every time I felt low, you were there... not just as someone I know, but as someone who really understands me. 💕 \
+\n\nYou are my junior, but in my life, you are someone I respect deeply. \
+Your kindness, your beauty, and your heart make you truly special. ✨ \
+You didn’t just come into my life... you made it better. \
+\n\nYou made my birthdays unforgettable, buying things for me, celebrating with me, \
+and making those moments so special. 🎂 \
+Those memories will always stay in my heart forever. \
+\n\nAyechuuuu... you are not just beautiful by face, but by heart too. \
+You are the reason behind my smile, my happiness, and my peace. 💖 \
+\n\nNo matter what happens, you will always have a very special place in my life. \
+Thank you for everything... for your care, your love, and your presence. ❤️";
+
+var i = 0;
+
+function type(){
+    if(i < text.length){
+        document.getElementById("story").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 25);
+    }
+}
+type();
+
+// EXTRA MESSAGE
+function showMore(){
+    document.getElementById("extra").innerHTML =
+    "You are my happiness, my peace, and my forever ❤️💖";
+}
+
+// LIGHT EFFECT
+setInterval(()=>{
+    let l = document.createElement("div");
+    l.classList.add("light");
+    l.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(l);
+    setTimeout(()=>l.remove(),10000);
+},200);
+</script>
+
+</body>
+</html>

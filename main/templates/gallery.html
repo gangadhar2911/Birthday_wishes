@@ -1,0 +1,602 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Memories</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    background-image:url("{% static 'images/bg_pink.jpg' %}");
+    background-repeat:no-repeat;
+    background-position:center center;
+    background-attachment:fixed;
+    background-size:cover;
+}
+
+/* PINK OVERLAY */
+.bgOverlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,182,193,0.4);
+    z-index:-1;
+}
+
+/* TITLE */
+.cinematic-title{
+    text-align:center;
+    margin:25px auto;
+    padding:20px 40px;
+    font-size:52px;
+    font-family:Georgia, serif;
+    font-weight:bold;
+    letter-spacing:3px;
+    color:white;
+    width:fit-content;
+    border:3px solid rgba(255,255,255,0.7);
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,105,180,0.35),
+        rgba(255,182,193,0.25)
+    );
+    backdrop-filter:blur(8px);
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493,
+        0 0 30px #ff69b4,
+        2px 2px 8px rgba(0,0,0,0.8);
+    box-shadow:
+        0 8px 25px rgba(255,20,147,0.5),
+        inset 0 0 15px rgba(255,255,255,0.25);
+    animation:glowTitle 2s infinite alternate;
+}
+
+@keyframes glowTitle{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.03); }
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.6);
+    transition:0.3s;
+    border:2px solid pink;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* POPUP */
+#popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    z-index:999;
+}
+
+/* OVERLAY */
+#overlay{
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* SMALL IMAGE */
+#popupSmallImg{
+    width:400px;
+    height:500px;
+    max-width:90%;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* MEMORY BOX */
+.memoryBox{
+    width:55%;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(0,0,0,0.7);
+    text-align:center;
+}
+
+/* TEXT */
+#popupText{
+    font-size:18px;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+/* BACK BUTTON */
+.backBtn{
+    position:absolute;
+    top:15px;
+    left:15px;
+    padding:8px 15px;
+    font-size:14px;
+    background:rgba(255,255,255,0.95);
+    color:#ff1493;
+    border:2px solid pink;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    transition:0.3s;
+    z-index:9999;
+}
+
+.backBtn:hover{
+    background:#ff1493;
+    color:white;
+    transform:scale(1.08);
+}
+
+/* HOME BUTTON */
+.homeBackBtn{
+    display:block;
+    width:fit-content;
+    margin:40px auto 60px auto;
+    padding:10px 22px;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+    color:#ff1493;
+    background:rgba(255,255,255,0.95);
+    border:2px solid pink;
+    border-radius:30px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    transition:0.3s ease;
+}
+
+.homeBackBtn:hover{
+    background:#ff1493;
+    color:white;
+    transform:scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bgOverlay"></div>
+
+<h1 class="cinematic-title">✨💖 Our Beautiful Memories Forever 💖🎶✨</h1>
+
+<div class="gallery">
+
+<img src="{% static 'images/img_1.jpeg' %}" onclick="openMemoryById(1)">
+<img src="{% static 'images/img_1 (2).jpeg' %}" onclick="openMemoryById(2)">
+<img src="{% static 'images/img_1 (3).jpeg' %}" onclick="openMemoryById(3)">
+<img src="{% static 'images/img_1 (4).jpeg' %}" onclick="openMemoryById(4)">
+<img src="{% static 'images/img_1 (6).jpeg' %}" onclick="openMemoryById(5)">
+<img src="{% static 'images/img_1 (7).jpeg' %}" onclick="openMemoryById(6)">
+<img src="{% static 'images/img_1 (8).jpeg' %}" onclick="openMemoryById(7)">
+<img src="{% static 'images/img_1 (10).jpeg' %}" onclick="openMemoryById(8)">
+<img src="{% static 'images/image1229.jpeg' %}" onclick="openMemoryById(9)">
+<img src="{% static 'images/img_1 (12).jpeg' %}" onclick="openMemoryById(10)">
+<img src="{% static 'images/image2.jpeg' %}" onclick="openMemoryById(11)">
+<img src="{% static 'images/image3.jpeg' %}" onclick="openMemoryById(12)">
+<img src="{% static 'images/image4.jpeg' %}" onclick="openMemoryById(13)">
+<img src="{% static 'images/image5.jpeg' %}" onclick="openMemoryById(14)">
+<img src="{% static 'images/image6.jpeg' %}" onclick="openMemoryById(15)">
+<img src="{% static 'images/image7.jpeg' %}" onclick="openMemoryById(16)">
+<img src="{% static 'images/image8.jpeg' %}" onclick="openMemoryById(17)">
+<img src="{% static 'images/image9.jpeg' %}" onclick="openMemoryById(18)">
+
+</div>
+<script>
+
+const memories = {
+
+1: {
+    song: "song1.mp3",
+    text: `Your birthday in 2023 will always remain one of the most beautiful memories of my life.
+That was the very first time I came with you to Annavaram temple, and that journey became unforgettable.
+It was not just a birthday trip, it was the beginning of many beautiful memories together.
+Walking beside you, enjoying every little moment, made me feel truly special.
+That temple visit was filled with blessings, happiness, fun, and countless smiles.
+Every second with you felt magical and peaceful.
+I still remember how happy we were that day.
+This memory is deeply saved in my heart forever.
+That day gave me one of the best experiences of my life.
+Your birthday became more than a celebration—it became an emotion.
+Annavaram will always remind me of our beautiful beginning.
+One of the most precious memories ever.`
+},
+
+2: {
+    song: "song2.mp3",
+    text: `This picture reminds me of the happiest birthday celebration ever.
+Watching you cut the cake and celebrate with full joy made my heart so happy.
+That day was filled with laughter, fun, and unforgettable happiness.
+Every smile we shared became a sweet memory.
+The way we enjoyed together made everything feel magical.
+It was one of those rare moments I never wanted to end.
+Your happiness made that day even more special.
+This celebration is forever saved in my heart.
+So much joy, so much fun, and so much love in one frame.
+A truly unforgettable birthday memory.
+That day was full of pure happiness.
+One of the sweetest celebrations ever.`
+},
+
+3: {
+    song: "song3.mp3",
+    text: `29-11-2025 was one of the best birthdays I have ever had in my life.
+You celebrated my birthday in such a beautiful and unforgettable way.
+I had never seen such a special celebration before.
+You made me feel deeply loved, valued, and happy.
+Every surprise and every smile from you became precious to me.
+That birthday will forever remain in my heart.
+You turned my special day into my most unforgettable memory.
+I can never forget the happiness you gave me.
+Your effort made my birthday extraordinary.
+Thank you for making me feel so special.
+That day was truly magical.
+One of my life’s best memories.`
+},
+
+4: {
+    song: "song4.mp3",
+    text: `This picture from my birthday reminds me how lucky I was to have you.
+You made that day brighter, happier, and more meaningful.
+Every moment spent with you felt like a beautiful dream.
+Your presence itself was my greatest gift.
+This birthday became unforgettable because of your love and care.
+You made me smile in ways I can never explain.
+That special day is forever precious to me.
+You turned ordinary moments into extraordinary memories.
+I still cherish every second from that day.
+This memory will always stay close to my heart.
+You made my birthday perfect.
+A truly special chapter in my life.`
+},
+
+5: {
+    song: "song5.mp3",
+    text: `This is one of the best poses in all our pictures.
+Among so many memories, this picture became one of my absolute favorites.
+There is something so natural, beautiful, and emotional about this pose.
+Every time I see this photo, I smile deeply.
+It captures our bond in the most beautiful way.
+This picture feels so special to me.
+One unexpected click became a forever favorite memory.
+Your presence makes this photo perfect.
+This pose reflects pure happiness and connection.
+A beautiful memory frozen forever.
+One of our best pictures ever.
+A timeless favorite.`
+},
+
+6: {
+    song: "song6.mp3",
+    text: `This picture was completely unexpected, but it became one of our best photos ever.
+Sometimes the most unplanned moments become the most unforgettable memories.
+I love this picture so much because it feels so real and beautiful.
+This pose captures something truly special between us.
+It became one of my favorite memories instantly.
+Every detail in this picture feels precious.
+This photo reflects our natural bond beautifully.
+Unexpected yet unforgettable.
+One of the best candid poses ever.
+A memory I deeply cherish.
+This picture means so much to me.
+Forever special.`
+},
+
+7: {
+    song: "song7.mp3",
+    text: `23-04-2026 is one of the happiest dates in my life.
+You gave me so many gifts that day and made me feel so special.
+The dress you bought for me is something I can never forget.
+Your kindness, effort, and love touched my heart deeply.
+You gave me so much, while I couldn’t give you enough.
+That blue dress looked incredibly beautiful on you.
+You looked so pretty and unforgettable in it.
+That day was full of happiness and emotional memories.
+I will always remember your love and generosity.
+You made that date extraordinary.
+A precious memory forever.
+Thank you for everything.`
+},
+
+8: {
+    song: "song8.mp3",
+    text: `This Pongal day in college became one of my most beautiful memories.
+You spent so much time with me, and every moment was filled with fun.
+We laughed, enjoyed, and created unforgettable memories together.
+That day still lives clearly in my heart.
+Every funny moment we shared became priceless.
+This picture reminds me how special that celebration was.
+College Pongal became unforgettable because of you.
+Your presence made every second magical.
+I still remember every beautiful moment from that day.
+A day full of happiness and togetherness.
+One of our best college memories.
+Forever unforgettable.`
+},
+
+9: {
+    song: "song9.mp3",
+    text: `The moment I clicked this pic, I knew it was something special 😂  
+This is one of those memories that instantly makes me laugh out loud 🤭  
+Every time I see this, I just can’t stop smiling 😆  
+It’s full of pure fun, madness, and beautiful vibes 💖  
+I still remember how funny that moment was 😜  
+Even now, it feels like it just happened yesterday 🥹  
+This pic holds a crazy and happy memory forever 🎉  
+No matter how many times I see it, it never gets old 😄  
+It’s not just a photo… it’s a bundle of joy 📸  
+And honestly, this is one of my favorite funny memories ever ❤️.`
+},
+
+10: {
+    song: "song10.mp3",
+    text: `This picture captures one of the most unforgettable Valentine’s Days of my life.
+That day, I held your hand and clicked this precious memory.
+I can never forget giving you that red rose.
+That simple moment became one of the most emotional memories ever.
+You may forget, but I never will.
+This picture reminds me of love, courage, and happiness.
+Valentine’s Day became truly special because of you.
+Holding your hand felt magical.
+This memory will forever stay in my heart.
+A beautiful chapter in our journey.
+One unforgettable day.
+One unforgettable memory.`
+},
+
+11: {
+    song: "song11.mp3",
+    text: `This is one of my most favorite saree pictures of you.
+Black is my favorite color, and you look incredibly beautiful in it.
+Your elegance in this picture is beyond words.
+This photo feels magical every time I see it.
+You look stunning, graceful, and unforgettable.
+This black saree look is truly special to me.
+One of your best pictures ever.
+Your beauty shines perfectly here.
+I admire this picture so much.
+Forever one of my favorites.
+Pure elegance and beauty.
+Absolutely unforgettable.`
+},
+
+12: {
+    song: "song12.mp3",
+    text: `This picture holds one of the most unforgettable memories you gave me.
+That day, we created my very first reel, something I had never done before in my life.
+From morning to evening, every single moment with you was filled with happiness and excitement.
+We laughed, enjoyed, and created one of the best videos together.
+That reel became more than just a video—it became a forever memory.
+I can never forget how special that day was for both of us.
+You made my first reel experience magical and unforgettable.
+Every smile, every pose, and every moment felt beautiful.
+That day remains deeply special in my heart.
+You turned ordinary moments into unforgettable memories.
+This reel will always remind me of one of our happiest days together.
+A beautiful memory I will cherish forever.`
+},
+
+13: {
+    song: "song13.mp3",
+    text: `This picture reminds me of one beautiful Saturday evening I can never forget.
+That place, the buses, and this special pose became a precious memory for me.
+There was something so simple yet deeply beautiful about that moment.
+Your dress looked incredibly pretty, making this picture even more special.
+You looked so beautiful and unforgettable that day.
+This pose became one of my favorite memories instantly.
+Sometimes simple evenings create the most unforgettable memories.
+This picture reflects beauty, peace, and happiness perfectly.
+I still remember every little detail from that evening.
+Your presence made that ordinary day extraordinary.
+A truly special and emotional memory.
+Forever beautiful in my heart.`
+},
+
+14: {
+    song: "song14.mp3",
+    text: `This picture holds one of the most emotional memories of our journey.
+That ring was the very first gift I gave you on your birthday.
+It was not just a gift—it carried my feelings, care, and love.
+Giving you that ring was one of the happiest moments for me.
+I still hope that ring remains special to you.
+Your happiness while receiving it meant everything to me.
+This memory became deeply precious in my heart.
+A small gift, but filled with huge emotions.
+That ring symbolizes one beautiful chapter of us.
+I will forever remember that special moment.
+My first gift to you will always remain unforgettable.
+A timeless memory of love and emotion.`
+},
+
+15: {
+    song: "song15.mp3",
+    text: `This picture is one of the cutest memories I have of you.
+Whenever I see this photo, you look just like a beautiful little child to me.
+Out of so many pictures, this one holds a very unique place in my heart.
+Your innocence and cuteness in this photo are truly unforgettable.
+This picture always makes me smile instantly.
+You look adorable, pure, and precious here.
+Sometimes your childlike expressions become my favorite memories.
+This photo captures your sweetest side perfectly.
+I love this picture so much because it feels so special.
+One of the cutest and most lovable pictures ever.
+A beautiful memory filled with innocence.
+Forever one of my favorites.`
+},
+
+16: {
+    song: "song16.mp3",
+    text: `This picture is one of the best poses I have ever seen of you.
+Whenever I look at this photo, my inner feelings become so emotional.
+This picture reminds me how deeply I like you.
+There is something so special and powerful about this pose.
+Your beauty in this picture touches my heart deeply.
+This memory became one of my most favorite pictures forever.
+Every time I see it, I feel lucky to have you in my life.
+This photo reflects my true feelings beautifully.
+A pose that means more than words can explain.
+This picture is deeply emotional for me.
+One of the best memories ever.
+A forever cherished photo.`
+},
+
+17: {
+    song: "song17.mp3",
+    text: `This picture from our reel day is one of the best among all the photos from that special date.
+That entire day was unforgettable, but this picture feels extra special.
+Among so many beautiful moments, this pose stands out the most.
+It reminds me of the happiness, fun, and memories we created together.
+That reel day became one of the most precious days of my life.
+This photo beautifully captures our joy and connection.
+Every moment from that day remains unforgettable.
+You made that entire experience magical.
+This picture holds one of the happiest memories ever.
+A truly beautiful part of our reel journey.
+Forever one of the best pictures.
+Forever special.`
+},
+
+18: {
+    song: "song18.mp3",
+    text: `This picture is one of the most unexpectedly beautiful pictures we have.
+Sometimes unplanned moments become the most precious memories.
+This pose feels so natural, beautiful, and emotional.
+The beauty of this picture is beyond words.
+When I see this photo, I feel how special our memories truly are.
+This unexpected click became one of the best pictures ever.
+Your beauty and presence made this moment unforgettable.
+This photo reflects something deeply emotional and meaningful.
+One of the best poses in all our memories.
+Unexpected, beautiful, and forever precious.
+A memory I will always cherish deeply.
+One of our most special pictures ever.`
+}
+
+};
+
+
+// 🔥 Function
+function openMemoryById(id){
+    const memory = memories[id];
+    const imgSrc = document.querySelectorAll('.gallery img')[id-1].src;
+
+    openMemory(imgSrc, memory.song, memory.text);
+}
+
+</script>
+
+<a href="/" class="homeBackBtn">⬅ Back to Home</a>
+
+<!-- POPUP -->
+<div id="popup">
+
+<button class="backBtn" onclick="closePopup()">⬅ Back</button>
+
+<div id="overlay">
+
+<img id="popupSmallImg" alt="Memory Image">
+
+<div class="memoryBox">
+<p id="popupText"></p>
+</div>
+
+</div>
+
+<audio id="player" preload="auto">
+    <source id="audioSource" src="" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+let audio = document.getElementById("player");
+let source = document.getElementById("audioSource");
+
+function openMemory(img, song, text){
+
+    let popup = document.getElementById("popup");
+
+    popup.style.display = "block";
+    popup.style.backgroundImage = "url('" + img + "')";
+
+    document.getElementById("popupSmallImg").src = img;
+
+    let i = 0;
+    let box = document.getElementById("popupText");
+    box.innerHTML = "";
+
+    function type(){
+        if(i < text.length){
+            box.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 25);
+        }
+    }
+
+    type();
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    source.src = "{% static 'audio/' %}" + song;
+
+    audio.load();
+
+    audio.play()
+        .then(() => {
+            console.log("Playing:", song);
+        })
+        .catch(error => {
+            console.log("Audio failed:", error);
+        });
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+    audio.pause();
+    audio.currentTime = 0;
+}
+
+</script>
+
+</body>
+</html>
+```
